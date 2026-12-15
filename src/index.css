@@ -48,21 +48,29 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    overscroll-behavior-y: none;
     scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
     background: var(--color-ink);
   }
   body {
-    background:
-      radial-gradient(1100px 600px at 85% -10%, rgba(214, 173, 96, 0.09), transparent 60%),
-      radial-gradient(900px 500px at -10% 35%, rgba(167, 123, 44, 0.07), transparent 60%),
-      var(--color-ink);
-    background-attachment: fixed;
     color: var(--color-fg);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+  }
+  /* Fixed glow layer on its own compositor layer; avoids repainting a
+     background-attachment: fixed body on every scroll frame. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(1100px 600px at 85% -10%, rgba(214, 173, 96, 0.09), transparent 60%),
+      radial-gradient(900px 500px at -10% 35%, rgba(167, 123, 44, 0.07), transparent 60%);
+    transform: translateZ(0);
   }
   h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
   :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 3px; border-radius: 8px; }

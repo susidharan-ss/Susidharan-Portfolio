@@ -15,6 +15,7 @@ export interface Profile {
   yearsOfExperience: string
   location: string
   email: string
+  phone?: string
   resumeUrl: string // leave '' until a resume file is available (e.g. '/resume.pdf')
   available: boolean
   availabilityText: string

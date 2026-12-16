@@ -1,5 +1,6 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef, useState } from 'react'
+import { Picture } from './Picture'
 import { profile } from '../content/portfolio'
 
 /**
@@ -19,10 +20,10 @@ export function PhotoCollage() {
   const [main, a, b] = photos
 
   const img = (src: string, alt: string, cls: string) => (
-    <img
+    <Picture
       src={src}
       alt={alt}
-      loading="lazy"
+      sizes="(min-width: 640px) 384px, 90vw"
       onLoad={() => setOk((o) => ({ ...o, [src]: true }))}
       onError={() => setFailed((f) => ({ ...f, [src]: true }))}
       className={cls}
@@ -75,5 +76,5 @@ function Monogram() {
 export function SafePhoto({ src, alt, className }: { src?: string; alt: string; className?: string }) {
   const [bad, setBad] = useState(false)
   if (!src || bad) return null
-  return <img src={src} alt={alt} loading="eager" onError={() => setBad(true)} className={className} />
+  return <Picture src={src} alt={alt} sizes="(min-width: 1024px) 420px, 90vw" loading="eager" onError={() => setBad(true)} className={className} />
 }

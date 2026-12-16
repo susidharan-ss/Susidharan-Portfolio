@@ -3,6 +3,8 @@
  * so it can sit in the hero or stand in as a clearly-marked screenshot placeholder.
  * Pass `image` to show a real screenshot instead.
  */
+import { Picture } from './Picture'
+
 type Props = {
   variant?: 0 | 1 | 2 | 3
   image?: string
@@ -21,7 +23,7 @@ export function PhoneMockup({ variant = 0, image, notch = false, caption, placeh
       <div className="relative h-full w-full overflow-hidden rounded-[2rem] bg-ink">
         {(!image || notch) && <div className="absolute left-1/2 top-2 z-10 h-4 w-16 -translate-x-1/2 rounded-full bg-surface2" />}
         {image ? (
-          <img src={image} alt={caption ?? 'App screenshot'} loading="lazy" className="h-full w-full object-cover" />
+          <Picture src={image} alt={caption ?? 'App screenshot'} sizes="240px" className="h-full w-full object-cover" />
         ) : (
           <Skeleton variant={variant} />
         )}

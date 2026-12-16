@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import type { Project } from '../content/types'
 import { BackendArt } from './BackendArt'
+import { Picture } from './Picture'
 import { PhoneMockup } from './PhoneMockup'
 import { ScreenReel } from './ScreenReel'
 
@@ -26,7 +27,7 @@ export function CoverArt({ project, index = 0, className = '' }: { project: Proj
   if (project.cover) {
     return (
       <div className={`relative overflow-hidden bg-surface2 ${className}`}>
-        <img src={project.cover} alt={`${project.name} cover`} loading="lazy" className="h-full w-full object-cover" />
+        <Picture src={project.cover} alt={`${project.name} cover`} className="h-full w-full object-cover" />
       </div>
     )
   }

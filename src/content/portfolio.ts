@@ -53,7 +53,7 @@ export const profile: Profile = {
   title: 'Flutter Developer | React & Java Developer',
   yearsOfExperience: '3+',
   location: 'Chennai, India', // ⟵ CONFIGURE
-  email: 'your.email@example.com', // ⟵ CONFIGURE
+  email: 'devilsusi27@gmail.com',
   resumeUrl: '', // ⟵ CONFIGURE e.g. '/resume.pdf' (put the file in /public)
   available: true, // ⟵ CONFIGURE
   availabilityText: 'Available for Opportunities',
